@@ -44,6 +44,4 @@ class CollectionDropDelegate: NSObject, UICollectionViewDropDelegate {
                                     to: destinationPath)
         }
     }
-    
-
 }

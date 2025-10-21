@@ -9,6 +9,7 @@ import UIKit
 
 class CollectionDragDelegate: NSObject, UICollectionViewDragDelegate {
     let controller: MainViewController
+    let provider: NSItemProvider = .init()
 
     init(controller: MainViewController) {
         self.controller = controller
@@ -17,14 +18,7 @@ class CollectionDragDelegate: NSObject, UICollectionViewDragDelegate {
     func collectionView(_ collectionView: UICollectionView,
                         itemsForBeginning session: any UIDragSession,
                         at indexPath: IndexPath) -> [UIDragItem] {
-        var selectedPaths = collectionView.indexPathsForSelectedItems ?? []
-        if selectedPaths.isEmpty {
-            selectedPaths.append(indexPath)
-        }
-
-        return selectedPaths.map { index in
-            dragItem(for: controller.items[index.item])
-        }
+        [dragItem(for: controller.items[indexPath.item])]
     }
 
     func collectionView(_ collectionView: UICollectionView, itemsForAddingTo session: any UIDragSession, at indexPath: IndexPath, point: CGPoint) -> [UIDragItem] {
@@ -32,7 +26,6 @@ class CollectionDragDelegate: NSObject, UICollectionViewDragDelegate {
     }
 
     func dragItem(for item: NumberItem) -> UIDragItem {
-        let provider = NSItemProvider(object: item.number as NSString)
         let dragItem = UIDragItem(itemProvider: provider)
         dragItem.localObject = item
         return dragItem
